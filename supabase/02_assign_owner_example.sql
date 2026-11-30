@@ -1,0 +1,6 @@
+-- IMPORTANT: Run only AFTER creating your email/password user in Supabase Auth -> Users.
+-- Replace the UUID with the real auth.users.id; do not invent a UUID.
+-- insert into public.app_members(user_id, role)
+-- values ('YOUR_REAL_AUTH_USER_UUID'::uuid, 'owner')
+-- on conflict (user_id) do update set role='owner';
+-- Then disable public signup and invite only your trusted reviewers.
