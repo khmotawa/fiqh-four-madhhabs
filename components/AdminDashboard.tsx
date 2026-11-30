@@ -123,7 +123,7 @@ export function AdminDashboard(){
   try{
    const {error}=await getSupabase().from('issues').insert({id,chapter_id:chapter,title:'مسألة جديدة — حرّر العنوان',kind:'dispute',review_status:'needs_review',published:false});
    if(error)throw error;
-   setItems(old=>[...old,{id,title:'مسألة جديدة — حرّر العنوان',chapter_id:chapter,kind:'dispute',review_status:'needs_review',original_status:''}].sort((a,b)=>a.id.localeCompare(b.id)));
+   setItems(old=>[...old,{id,title:'مسألة جديدة — حرّر العنوان',chapter_id:chapter,kind:'dispute' as const,review_status:'needs_review',original_status:''}].sort((a,b)=>a.id.localeCompare(b.id)));
    setAddMode(true);await loadDetail(id);setMessage('تم إنشاء مسألة غير منشورة. حرّرها ثم احفظ.');
   }catch(e){setErr(errText(e))}finally{setSaving(false)}
  }
