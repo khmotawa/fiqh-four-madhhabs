@@ -1,4 +1,4 @@
-import {createServerClient} from '@supabase/ssr';
+import {createServerClient, type CookieOptions} from '@supabase/ssr';
 import {NextResponse, type NextRequest} from 'next/server';
 export async function updateSession(request:NextRequest){
   const url=process.env.NEXT_PUBLIC_SUPABASE_URL;
@@ -8,7 +8,7 @@ export async function updateSession(request:NextRequest){
   const supabase=createServerClient(url,key,{
     cookies:{
       getAll(){return request.cookies.getAll()},
-      setAll(pieces){
+      setAll(pieces:{name:string;value:string;options:CookieOptions}[]){
         pieces.forEach(({name,value})=>request.cookies.set(name,value));
         response=NextResponse.next({request});
         pieces.forEach(({name,value,options})=>response.cookies.set(name,value,options));
@@ -16,7 +16,7 @@ export async function updateSession(request:NextRequest){
     }
   });
   const {data}=await supabase.auth.getClaims();
-  if(request.nextUrl.pathname.startsWith('/admin') && !data.claims){
+  if(request.nextUrl.pathname.startsWith('/admin') && !data?.claims){
     const destination=request.nextUrl.clone();destination.pathname='/login';
     return NextResponse.redirect(destination);
   }
