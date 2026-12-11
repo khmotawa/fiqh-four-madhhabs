@@ -1,6 +1,7 @@
 'use client';
 import {useCallback,useEffect,useMemo,useState} from 'react';
 import {getSupabase} from '@/lib/supabase';
+import {PasskeySettings} from './PasskeySettings';
 import type {Book,Chapter,Citation,Issue,IssueLite,Opinion,Role} from './models';
 
 const SCHOOLS=['الحنفية','المالكية','الشافعية','الحنابلة'];
@@ -172,6 +173,7 @@ export function AdminDashboard(){
    <div><h1>موسوعة فقه المذاهب الأربعة</h1><p>مساحة التحرير الخاصة · الحساب: {role} · لم يُنشر المحتوى للعموم</p></div>
    <div className="row"><span className="badge gold">الإصدار الداخلي 0.2</span><button className="secondary" onClick={signOut}>تسجيل الخروج</button></div>
   </header>
+  <PasskeySettings/>
   <div className="layout">
    <aside className="panel sidebar">
     <div className="row between"><strong>فهرس المسائل</strong><span className="count">{filteredIssues.length} من {items.length}</span></div>
