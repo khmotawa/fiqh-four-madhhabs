@@ -55,6 +55,7 @@ export default function Login(){
       <label>كلمة المرور<input required autoComplete="current-password" type="password" value={password} onChange={e=>setPassword(e.target.value)}/></label>
       {error&&<div className="alert" role="alert">{error}</div>}
       <button className="primary" type="submit" disabled={busy}>{busy?'جارٍ التحقق…':'دخول المنصة'}</button>
+      <a className="secondary welcome-action" href="/admin">لديك جلسة دخول؟ فتح لوحة الإدارة</a>
       <small>لا يوجد تسجيل عام. تضاف الحسابات المصرح لها من مسؤول المشروع فقط.</small>
     </form>
   </main>;

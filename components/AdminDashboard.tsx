@@ -171,7 +171,7 @@ export function AdminDashboard(){
  return <>
   <header className="navbar">
    <div><h1>موسوعة فقه المذاهب الأربعة</h1><p>مساحة التحرير الخاصة · الحساب: {role} · لم يُنشر المحتوى للعموم</p></div>
-   <div className="row"><span className="badge gold">الإصدار الداخلي 0.2</span><button className="secondary" onClick={signOut}>تسجيل الخروج</button></div>
+   <nav className="row" aria-label="روابط الإدارة"><a className="secondary navbar-link" href="/admin">لوحة الإدارة</a><a className="secondary navbar-link" href="#passkey-settings">إعدادات البصمة</a><button className="secondary" onClick={signOut}>تسجيل الخروج</button></nav>
   </header>
   <PasskeySettings/>
   <div className="layout">
