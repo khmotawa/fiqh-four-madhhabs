@@ -18,3 +18,10 @@ input,select,textarea{background:white;border:1px solid #cbd2d9;border-radius:8p
 .passkey-list li{display:flex;justify-content:space-between;align-items:center;gap:8px;border-bottom:1px solid var(--border);padding:10px 0}
 .passkey-list li span{display:grid;gap:4px}
 .passkey-list li small{color:var(--muted);font-size:12px}
+
+.welcome-action{display:flex;justify-content:center;align-items:center;min-height:48px;text-decoration:none;text-align:center}
+.welcome-action:hover{text-decoration:none}
+.navbar-link{text-decoration:none;display:inline-flex;align-items:center;justify-content:center;min-height:42px}
+.navbar{flex-wrap:wrap}
+#passkey-settings{scroll-margin-top:10px}
+@media(max-width:600px){.navbar nav{width:100%;justify-content:flex-start}.navbar nav .secondary{flex:1;text-align:center;font-size:12px;padding:9px 8px}}
