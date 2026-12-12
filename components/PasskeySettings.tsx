@@ -28,6 +28,11 @@ export function PasskeySettings(){
   const [message,setMessage]=useState('');
 
   useEffect(()=>{setSupported(window.isSecureContext&&typeof window.PublicKeyCredential!=='undefined')},[]);
+  useEffect(()=>{
+    const openFromLink=()=>{if(window.location.hash==='#passkey-settings')setExpanded(true)};
+    openFromLink();window.addEventListener('hashchange',openFromLink);
+    return()=>window.removeEventListener('hashchange',openFromLink);
+  },[]);
 
   async function refresh(){
     const {data,error}=await getSupabase().auth.passkey.list();
@@ -70,7 +75,7 @@ export function PasskeySettings(){
     finally{setBusy(false)}
   }
 
-  return <section className="passkey-settings" aria-label="أمان الحساب ومفاتيح المرور">
+  return <section id="passkey-settings" className="passkey-settings" aria-label="أمان الحساب ومفاتيح المرور">
     <button className="secondary" type="button" onClick={()=>void toggle()} aria-expanded={expanded}>
       {expanded?'إغلاق إعدادات البصمة':'إعدادات الدخول بالبصمة'}
     </button>
